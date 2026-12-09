@@ -58,6 +58,8 @@ without one.
   can even illustrate the session as a short picture story to share with your group.
 - **Brings in your history.** You can import notes from sessions you played before you had
   RavensKeep, and it turns them into campaign notes too.
+- **Reads your sources.** Paste a player's guide or a handout, or open a PDF, and it proposes
+  entries for the people, places and factions in it, for your campaign or a shared world.
 
 ## Getting started
 
@@ -138,22 +140,29 @@ Notes is your campaign wiki, and it's what the Raven reads:
   sections, tags, relationships, **Secrets**, and **History…**, which shows what each notes
   update changed.
 - **Always known** entries go with every suggestion and answer. Others are looked up only
-  when they're relevant. The bars at the top show how much of the Raven's reading budget your
-  notes use.
+  when they're relevant. The chip beside Back and Forward shows which an entry is, and
+  switches it. The bars at the top show how much of the Raven's reading budget your notes use.
 - Link entries with `[[Name]]`, or type `[[` to pick one. Relationships take any verb ("sworn
   enemy of"), and **Show map** draws an entry's neighbours.
 - Threads have a status (**Open**, **Resolved** or **Abandoned**), and the Raven treats closed
   threads as finished.
 - **Find what's missing** reads your transcripts for names that have no entry yet.
-- **Update campaign notes…** proposes changes from a session. You review each one before
-  it's saved.
+- **Update campaign notes…** proposes changes from a session, and **Update from notes…** on
+  an entry's page writes that one entry up from what your other entries and recaps say about
+  it. You review each change before it's saved.
+- **Import from a source…** reads a long text, such as a player's guide or a gazetteer, into
+  new entries and additions to existing ones. Paste it, or open a text file or a PDF and pick
+  its pages. Each part is reviewed before anything is saved.
 - Most changes save at once, with **Undo** in the toast.
 - **Advanced** edits the Markdown files directly. Your notes are plain `.md` files in your
   data folder.
 
 **Shared worlds** (**Settings › Worlds**) hold a setting, with its gods, places and factions,
-that several campaigns read. A campaign can write its own version of a world entry, and
-RavensKeep tells you when the world's version changes.
+that several campaigns read. A world entry has the same page as a campaign entry, picture
+included, and every campaign in the world sees it. A campaign can write its own version of a
+world entry, and RavensKeep tells you when the world's version changes. In the Worlds editor,
+**Update from notes…** tidies many entries at once, such as ones pasted in from a source book,
+and **Missing entries…** lists the names your world mentions that have no entry yet.
 
 ### Journal: every session
 
@@ -179,8 +188,14 @@ In **Settings › AI**, pick one of these providers:
 | **Ollama** | A local [Ollama](https://ollama.com) server. Everything stays on your network. |
 | **Disabled** | Nothing. This is the default: every AI feature is off, and transcription still works. |
 
-Each job (**Suggestions**, **Writing**, **Ask** and **Pictures**) can use its own provider and
-model. For example, you can keep writing on Claude and make pictures on OpenRouter.
+Each job (**Suggestions**, **Writing**, **Ask**, **Pictures** and **Describe pictures with**)
+can use its own provider and model. For example, you can keep writing on Claude and make
+pictures on OpenRouter. **Describe pictures with** needs a model that can read pictures; it
+describes each Compendium picture once, so characters look the same from one picture to the
+next.
+
+- **Picture style** sets the **Art style** and **Detail and finish** of every picture, with
+  an **Art style** of its own for each campaign if you want one.
 
 - **AI spending** in Settings › AI shows what the AI has cost, by day, by campaign, by job and
   by model.
@@ -200,15 +215,17 @@ What stays on your PC:
 - Recordings, made only while **Record this session** is ticked (it's off by default).
 - Discord speaker names, read from the Discord app on your PC. No bot joins the call.
 - Your API keys, in Windows Credential Manager.
+- PDFs you import. Their text is read on your PC, and only the text you then import is sent.
 
 What goes to your AI provider, only when you've picked one:
 
 | Job | Sends |
 |---|---|
 | Suggestions | The last few minutes of transcript with speaker names, and excerpts from your notes |
-| Writing | The session's transcript, for recaps, memory, notes updates and illustrated stories |
+| Writing | The session's transcript, for recaps, memory, notes updates and illustrated stories. For **Update from notes…**, the entry, the entries linked to it and the recap passages that name it. For **Import from a source…**, the text you import and the entries it names |
 | Ask | Your question, earlier turns of the chat, recent recaps and excerpts from your notes |
-| Pictures | Descriptions of the scene or entry, and Compendium pictures as reference |
+| Pictures | Descriptions of the scene or entry, and Compendium pictures with their descriptions as reference |
+| Describe pictures with | One Compendium picture at a time, with nothing else from your notes |
 
 With every job set to **Disabled** (the default), nothing is sent. Ollama stays on your
 network. Anthropic, OpenRouter and the Claude CLI send data to that company, under its own
